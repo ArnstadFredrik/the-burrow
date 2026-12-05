@@ -140,6 +140,73 @@
   --map-ink-fine: #6a4528;                 /* furniture and fine detail; decoration, never text */
 }
 
+/* ---------------- NORDIC · Lys skandinavisk hverdag ----------------
+   Arnstad-familiens dagtema: lys, varm og dæmpet. Samme shape som de
+   andre temablokkene; bare farger endres, aldri layout. Bakgrunnen er
+   varm off-white, kortene er nesten hvite med sand-kantede linjer,
+   terrakotta og salvie bærer handlingene deres, og gullnøklene er
+   dempet til messing. De to blekkskalaene beholder sin retning fra
+   kommentarene over, men begge skriver mørk tekst her: kortene og
+   grunnen er begge lyse, så skalaene skiller primært på kulde. */
+:root[data-theme="nordic"] {
+  /* ground */
+  --bg:         #f7f2eb;   /* varm off-white */
+  --bg-2:       #efe8dd;
+
+  /* card surfaces */
+  --surface:    #fffdf8;
+  --surface-2:  #f6efe2;
+  --surface-3:  #ece0cb;
+
+  /* rules and keylines */
+  --line:       #d9c9ae;   /* sand — erstatter gullnøklene */
+  --line-soft:  #e6dcc8;
+
+  /* ink ON A CARD */
+  --ink:        #2c2620;   /* varm tusksort */
+  --ink-2:      #6b5f4e;
+  --ink-3:      #94897a;   /* decoration only, never text */
+
+  /* ink ON THE GROUND */
+  --on-bg:      #2c2620;
+  --on-bg-2:    #6b5f4e;
+  --on-bg-3:    #94897a;
+  --on-accent:  #a85a34;   /* terrakotta, dypere for lesbarhet på lys bakgrunn */
+  --on-ok:      #4f6b3e;   /* salvie, dypere for lesbarhet på lys bakgrunn */
+
+  /* accents */
+  --accent:     #c97e57;   /* terrakotta — actions, counts, CTA */
+  --accent-ink: #a85a34;   /* accent TEXT på lyse kort, inkl. surface-3 */
+  --accent-2:   #6e7f5a;   /* salvie — success, secondary */
+  --gold:       #b9985a;   /* dempet messing */
+  --gold-ink:   #7c6232;   /* readable på det dypeste kortet */
+  --disabled-bg: #ece0cb;
+  --disabled-ink: #6b5f4e;
+  --disabled-line: #94897a;
+
+  /* The Calendar — one hue per feed, in BOTH ink scales.
+     family er salvie, work er terrakotta, today er terrakotta. */
+  --cal-family:    #55684a;
+  --cal-work:      #a85a34;
+  --cal-today:     #a85a34;
+  --on-cal-family: #4f6b3e;
+  --on-cal-work:   #a85a34;
+  --on-cal-today:  #a85a34;
+
+  --glow:       rgba(201,126,87,.20);
+  --glow-2:     rgba(110,127,90,.18);
+  /* The page behind a pop-up: --bg at .78, the More sheet's backdrop as one colour. */
+  --backdrop:   rgba(247,242,235,.82);
+  --shadow:     0 2px 0 rgba(184,152,90,.30);
+  --shadow-sm:  0 1px 0 rgba(184,152,90,.30);
+
+  /* Marauder's Map */
+  --candle:      #c97e57;
+  --candle-halo: rgba(201,126,87,.26);
+  --wash:        rgba(201,126,87,.12);
+  --parch-stain: rgba(122,111,86,.05);
+}
+
 /* ---------------- BASE ---------------- */
 :root[data-theme="base"],
 :root:not([data-theme]) {

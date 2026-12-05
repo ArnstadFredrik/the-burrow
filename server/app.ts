@@ -67,7 +67,7 @@ import type { BurrowModule, Ctx, SeasonCtx } from './module.ts';
 export type HouseSeason = { name: string; theme: string };
 
 /** Everyday, when no registered module answers a season. */
-export const EVERYDAY: HouseSeason = { name: 'base', theme: 'base' };
+export const EVERYDAY: HouseSeason = { name: 'nordic', theme: 'nordic' };
 
 /** A `data-theme` word: it is stamped into served HTML, so nothing else gets through. */
 const THEME_WORD = /^[a-z][a-z0-9-]{0,39}$/;
