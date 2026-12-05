@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="nordic">
+<head>
+<meta charset="utf-8">
+<title>Nordlys-mockup — vegg 1920×1080</title>
+<style>
+/* Mockup: tokens hentet fra design/tokens.css (blokkene NORDIC + struktur) */
+:root {
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --page-gutter: 16px; --card-padding: 16px; --section-gap: 16px;
+  --type-caption: 11px; --type-meta: 12px; --tap-target: 44px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 999px; --border: 2px;
+  --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --track: .26em;
+  --motion-fast: 90ms; --motion-base: 120ms; --motion-slow: 240ms;
+  --ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* ==== NORDIC-blokken, kopiert eksakt fra design/tokens.css ==== */
+:root[data-theme="nordic"] {
+  --bg: #f7f2eb;   --bg-2: #efe8dd;
+  --surface: #fffdf8; --surface-2: #f6efe2; --surface-3: #ece0cb;
+  --line: #d9c9ae; --line-soft: #e6dcc8;
+  --ink: #2c2620; --ink-2: #6b5f4e; --ink-3: #94897a;
+  --on-bg: #2c2620; --on-bg-2: #6b5f4e; --on-bg-3: #94897a;
+  --on-accent: #a85a34; --on-ok: #4f6b3e;
+  --accent: #c97e57; --accent-ink: #a85a34; --accent-2: #6e7f5a;
+  --gold: #b9985a; --gold-ink: #7c6232;
+  --disabled-bg: #ece0cb; --disabled-ink: #6b5f4e; --disabled-line: #94897a;
+  --cal-family: #55684a; --cal-work: #a85a34; --cal-today: #a85a34;
+  --on-cal-family: #4f6b3e; --on-cal-work: #a85a34; --on-cal-today: #a85a34;
+  --glow: rgba(201,126,87,.20); --glow-2: rgba(110,127,90,.18);
+  --backdrop: rgba(247,242,235,.82);
+  --shadow: 0 2px 0 rgba(184,152,90,.30); --shadow-sm: 0 1px 0 rgba(184,152,90,.30);
+  --candle: #c97e57; --candle-halo: rgba(201,126,87,.26);
+  --wash: rgba(201,126,87,.12); --parch-stain: rgba(122,111,86,.05);
+  /* (END NORDIC — kopiert eksakt fra design/tokens.css) */
+}
+/* ref: samme blokk i BASE for sammenligning uten å endres:
+:root[data-theme="base"] {
+  --bg:#0d3b39; --bg-2:#0a302e; --surface:#f8f0de; --surface-2:#f0e4c9; --surface-3:#e6d5b2;
+  --line:#c9a227; --line-soft:#d9c48f; --ink:#1c2a29; --ink-2:#5c5340; --ink-3:#7a6f56;
+  --on-bg:#f8f0de; --on-bg-2:#dcc99a; --on-bg-3:#b7a679; --on-accent:#e8b93f; --on-ok:#8fd0a8;
+  --accent:#8e2b2b; --accent-ink:#8e2b2b; --accent-2:#0f4c4a; --gold:#b8912a; --gold-ink:#735614;
+  --disabled-bg:#e6d5b2; --disabled-ink:#5c5340; --disabled-line:#735614;
+  --cal-family:#0f4c4a; --cal-work:#8e2b2b; --cal-today:#8e2b2b;
+  --on-cal-family:#8fd0a8; --on-cal-work:#e8b93f; --on-cal-today:#e8b93f;
+  --glow:rgba(201,162,39,.22); --glow-2:rgba(142,43,43,.18);
+  --backdrop:rgba(13,59,57,.78);
+  --shadow:5px 5px 0 rgba(12,44,42,.45); --shadow-sm:2px 2px 0 rgba(12,44,42,.45);
+  --candle:#e8b93f; --candle-halo:rgba(232,185,63,.28); --wash:rgba(232,185,63,.16);
+  --parch-stain:rgba(122,111,86,.08);
+} */
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--on-bg);
+  font-family: var(--body); overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto; padding: var(--page-gutter);
+  gap: var(--section-gap);
+}
+.masthead { display: flex; align-items: baseline; gap: var(--sp-4); }
+.masthead h1 { font-family: var(--display); font-size: 34px; letter-spacing: .04em; color: var(--on-bg); }
+.masthead .meta { color: var(--on-bg-2); font-size: var(--type-meta); }
+.caps { text-transform: uppercase; letter-spacing: var(--track); font-size: var(--type-caption); color: var(--on-bg-2); }
+.board { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: var(--section-gap); }
+.card {
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: var(--card-padding);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+}
+.card .caps { color: var(--ink-2); }
+.card h2 { font-family: var(--display); font-size: 22px; font-weight: 500; color: var(--ink); }
+.big { font-size: 15px; line-height: 1.45; color: var(--ink); }
+.meta { font-size: var(--type-meta); color: var(--ink-2); }
+.ring { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--line);
+  display: grid; place-items: center; font-size: 12px; color: var(--ink); background: var(--surface-2); }
+.faces { display: flex; gap: var(--sp-2); margin-top: auto; }
+.fb { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 10px; border: 1px solid var(--line-soft); border-radius: var(--radius-pill); background: var(--surface-2); }
+.fb .time { color: var(--ink-2); font-size: var(--type-meta); }
+.pill { padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid var(--line-soft); font-size: var(--type-meta); }
+.pill.family { color: var(--cal-family); border-color: var(--cal-family); }
+.pill.work { color: var(--cal-work); border-color: var(--cal-work); }
+.pill.today { background: var(--cal-today); color: var(--surface); border-color: var(--cal-today); }
+.pill.ok { color: var(--on-ok); border-color: var(--on-ok); }
+.btn { background: var(--accent); color: #fffdf8; border: none; border-radius: var(--radius);
+  padding: 10px 16px; font-family: var(--body); font-size: var(--type-meta); cursor: pointer; box-shadow: var(--shadow-sm); }
+.btn.ghost { background: var(--surface-2); color: var(--accent-ink); border: 1px solid var(--line-soft); box-shadow: none; }
+.task { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--type-meta); color: var(--ink); }
+.task input { accent-color: var(--accent); transform: scale(1.25); }
+.task .who { color: var(--ink-2); margin-left: auto; }
+.gold-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+  background: linear-gradient(var(--surface), var(--surface-2)); border-radius: var(--radius-pill); padding: 4px 12px;
+  font-size: var(--type-meta); color: var(--gold-ink); }
+.dock { display: grid; grid-auto-flow: column; gap: var(--sp-3); justify-content: center;
+  padding: var(--sp-3) var(--sp-4); background: var(--bg-2); border-top: 1px solid var(--line-soft); border-radius: var(--radius); }
+.dock button { background: transparent; border: 1px solid var(--line-soft); color: var(--on-bg-2);
+  border-radius: var(--radius); padding: 8px 18px; font-family: var(--body); font-size: var(--type-meta); cursor: pointer; }
+.dock button.on { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.photo { background: var(--surface-2) center/cover url('https://picsum.photos/seed/nordlys-huis/640/480.jpg');
+  min-height: 200px; border-radius: var(--radius-sm); border: 1px solid var(--line-soft); }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Hjemmet</h1>
+    <span class="meta">onsdag 6. januar · kl 15:42</span>
+    <span class="caps">NORDLYS-mockup</span>
+  </header>
+
+  <main class="board">
+    <section class="card">
+      <span class="caps">I dag</span>
+      <h2>onsdag 6. januar</h2>
+      <div class="big">Leksehjelp 15.00 · Fotballtrening 17.30</div>
+      <div class="faces">
+        <span class="fb"><span class="ring">F</span> Fredrik <span class="time">tre på tunet 08.20</span></span>
+        <span class="fb"><span class="ring">M</span> Mari <span class="time">Møte 09.00</span></span>
+      </div>
+      <div style="margin-top: var(--sp-3)">
+        <span class="pill today">I dag</span> <span class="pill family">Familie</span>
+        <span class="pill work">Arbeid</span> <span class="pill ok">Gjort</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="caps">Kamrater og poeng</span>
+      <h2>Ukas oppgaver</h2>
+      <div class="task"><input type="checkbox"> Rydde rom <span class="who">Emil</span></div>
+      <div class="task"><input type="checkbox" checked> Tømme oppvaskmaskin <span class="who">Alf</span></div>
+      <div class="task"><input type="checkbox"> Hente Posten <span class="who">Astrid</span></div>
+      <div style="margin-top: auto; display:flex; gap: 8px; align-items:center">
+        <span class="gold-pill">Poeng: 24 pr. barn</span>
+        <button class="btn">Godkjenn dag</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="caps">Handleliste</span>
+      <h2>Denne uka</h2>
+      <div class="task">• Melk · Smør · Ris · Epler · Tomtebrygg-essens<br>Hvitt brød · Yoghurt · Gulost</div>
+      <div class="meta" style="margin-top:auto">Middag i kveld: <strong>Kylling og rotgrønnsaker</strong></div>
+    </section>
+
+    <section class="card">
+      <span class="caps">Familiealbum</span>
+      <h2>På denne dagen</h2>
+      <div class="photo"></div>
+      <div class="meta">Tur til Blefjell, april 2024</div>
+    </section>
+
+    <section class="card">
+      <span class="caps">Hjemmet</span>
+      <h2>Stuer og lys</h2>
+      <div class="big">Stuen: lys på · Kjøkken: 21,5°<br>Oppgang: liten vaskelys · Bad: varme på</div>
+      <div style="margin-top:auto; display:flex; gap:8px">
+        <button class="btn ghost">Demp alt</button>
+        <button class="btn ghost">Skjerm av</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="caps">Vers for uka</span>
+      <h2>«Frykt ikke, for jeg er med deg»</h2>
+      <div class="meta">Jesaja 41,10 · 1. søndag i advent</div>
+      <div style="margin-top:auto"><span class="gold-pill">Dagens repetisjon: 8 kort</span></div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <button class="on">I dag</button>
+    <button>Kalender</button>
+    <button>Handle</button>
+    <button>Posten</button>
+    <button>Huset</button>
+    <button>Musikk</button>
+  </footer>
+</body>
+</html>
